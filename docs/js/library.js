@@ -10,7 +10,6 @@ const FILTERS = [
   { name: 'genre', label: 'Жанр', all: 'Сите жанрови', values: (b) => [b.genre], text: genreName },
   { name: 'author', label: 'Автор', all: 'Сите автори', values: (b) => b.authors },
   { name: 'series', label: 'Серијал', all: 'Сите серијали', values: (b) => [b.series] },
-  { name: 'translator', label: 'Преведувач', all: 'Сите преведувачи', values: (b) => b.translators },
   { name: 'editionYear', label: 'Година на изданието', all: 'Сите години', values: (b) => [b.editionYear && String(b.editionYear)] },
   { name: 'status', label: 'Статус', all: 'Сите книги', options: [['new', 'Непрочитани'], ['reading', 'Започнати'], ['read', 'Прочитани']] },
 ];
@@ -208,7 +207,7 @@ export function detailsView(books, book, header, refresh) {
             row('Оригинален наслов', book.originalTitle),
             row('Име на авторот во оригинал', book.originalAuthor),
             row('Прво објавена', book.year && `${book.year}.`),
-            row('Превод', list('translator', book.translators)),
+            row('Превод', book.translators.join(', ')),
             row('Едиција', book.edition),
             row('Година на изданието', book.editionYear && `${book.editionYear}.`),
             row('Жанр', book.genre && filterLink('genre', book.genre, genreName(book.genre))),
